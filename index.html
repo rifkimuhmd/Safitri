@@ -103,6 +103,22 @@
             display:flex; align-items:center; justify-content:center; gap:12px;
         }
         .divider-ornament .line { height:1px; width:48px; background:#e0cec7; }
+        
+        /* Tambahan style untuk efek bintang dan bubble text */
+        .star-btn svg { transition: all 0.2s ease; }
+        .star-btn:hover svg { transform: scale(1.1); }
+        .bubble-tail {
+            position: absolute;
+            top: -10px;
+            left: 40px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            transform: rotate(45deg);
+            border-left: 1px solid rgba(224, 206, 199, 0.5);
+            border-top: 1px solid rgba(224, 206, 199, 0.5);
+            z-index: 5;
+        }
     </style>
 </head>
 <body class="overflow-hidden">
@@ -189,7 +205,7 @@
                         I love you,<br>Muhammad Rifki
                     </p>
                 </div>
-                <p class="text-xs text-brown-400 mt-4">*Contoh draf pesan — silakan diedit sesuai cerita kalian.</p>
+                <p class="text-xs text-brown-400 mt-4">*Contoh draf pesan - silakan diedit sesuai cerita kalian.</p>
             </div>
         </section>
 
@@ -263,7 +279,59 @@
                 </div>
 
                 <div id="gallery" class="columns-2 md:columns-3 lg:columns-4 gap-4"></div>
-                <p class="text-center text-xs text-brown-400 mt-6">*Isi keterangan tiap foto di object "captions" pada bagian script di bawah — nomornya sesuai nama file foto (misal foto "1 (5).jpg" = nomor 5).</p>
+                <p class="text-center text-xs text-brown-400 mt-6">*Isi keterangan tiap foto di object "captions" pada bagian script di bawah, nomornya sesuai nama file foto (misal foto "1 (5).jpg" = nomor 5).</p>
+            </div>
+        </section>
+
+        <!-- BAGIAN BARU: REVIEW & PESAN -->
+        <div class="divider-ornament reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
+            <div class="max-w-2xl mx-auto glass-card p-8 md:p-10 rounded-3xl shadow-lg shadow-brown-100/50 reveal">
+                <div class="text-center mb-8">
+                    <h2 class="font-serif text-3xl text-brown-800 mb-3">Balasan Untuk Rifki</h2>
+                    <p class="text-brown-600 text-sm md:text-base">Kasih rating untuk undangan ini dan tulis pesan kamu di bawah ya sayang.</p>
+                </div>
+
+                <!-- Rating Bintang -->
+                <div class="flex flex-col items-center mb-8">
+                    <p class="text-brown-500 font-medium mb-3 text-sm uppercase tracking-wider">Rating Undangan</p>
+                    <div id="star-rating" class="flex gap-2">
+                        <!-- Bintang dibuat menggunakan SVG -->
+                        <button class="star-btn focus:outline-none" data-val="1">
+                            <svg class="w-10 h-10 text-brown-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button class="star-btn focus:outline-none" data-val="2">
+                            <svg class="w-10 h-10 text-brown-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button class="star-btn focus:outline-none" data-val="3">
+                            <svg class="w-10 h-10 text-brown-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button class="star-btn focus:outline-none" data-val="4">
+                            <svg class="w-10 h-10 text-brown-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                        <button class="star-btn focus:outline-none" data-val="5">
+                            <svg class="w-10 h-10 text-brown-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                    </div>
+                    <input type="hidden" id="ratingValue" value="5">
+                </div>
+
+                <!-- Text Bubble -->
+                <div class="relative mb-8">
+                    <div class="bubble-tail"></div>
+                    <textarea id="messageText" rows="4" class="w-full relative z-10 bg-white/80 backdrop-blur-sm border border-brown-200/50 rounded-2xl p-5 focus:outline-none focus:ring-2 focus:ring-brown-400 text-brown-800 placeholder-brown-400 resize-none shadow-sm font-sans" placeholder="Tulis balasan, kesan, atau sekadar 'I love you too' di sini..."></textarea>
+                </div>
+
+                <!-- Tombol Kirim WA -->
+                <button onclick="sendToWhatsApp()" class="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-brown-600 to-brown-700 text-white rounded-xl hover:from-brown-700 hover:to-brown-800 transition-all shadow-lg shadow-brown-600/30 font-medium">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9l20-7z"/></svg>
+                    Kirim Pesan (via WhatsApp)
+                </button>
             </div>
         </section>
 
@@ -341,7 +409,7 @@
         window.addEventListener("scroll", reveal);
 
         // ============================================
-        // GALERI FOTO — isi keterangan di sini
+        // GALERI FOTO - isi keterangan di sini
         // Key = nomor foto (sesuai nama file "1 (nomor).jpg")
         // Kosongin aja kalau nggak mau ada keterangan.
         // Contoh: 3: "Kencan pertama kita yang super canggung hehe",
@@ -377,6 +445,53 @@
             </div>`;
 
         gallery.innerHTML = galleryHTML;
+
+        // ============================================
+        // LOGIK RATING BINTANG & KIRIM WHATSAPP
+        // ============================================
+        const stars = document.querySelectorAll('.star-btn');
+        const ratingInput = document.getElementById('ratingValue');
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const val = parseInt(star.getAttribute('data-val'));
+                ratingInput.value = val;
+                
+                // Update tampilan bintang
+                stars.forEach(s => {
+                    const sVal = parseInt(s.getAttribute('data-val'));
+                    const svg = s.querySelector('svg');
+                    if(sVal <= val) {
+                        svg.classList.remove('text-brown-300');
+                        svg.classList.add('text-brown-600');
+                        svg.setAttribute('fill', 'currentColor');
+                    } else {
+                        svg.classList.remove('text-brown-600');
+                        svg.classList.add('text-brown-300');
+                        svg.setAttribute('fill', 'none');
+                    }
+                });
+            });
+        });
+
+        function sendToWhatsApp() {
+            const rating = ratingInput.value;
+            const message = document.getElementById('messageText').value;
+            
+            // Nomor WhatsApp tujuan (0851 diganti 62851)
+            const waNumber = '6285155338010'; 
+            
+            // Emoji bintang
+            const starEmojis = '⭐'.repeat(rating);
+            
+            // Buat teks pesan URL Encoded
+            let text = `Halo Rifki sayang! 🤎%0A%0AAku udah buka dan baca undangannya.%0A%0A`;
+            text += `Rating dari aku: ${starEmojis}%0A`;
+            text += `Pesan: ${message ? message : '(nggak ada pesan tambahan hehe)'}`;
+            
+            // Buka link WA di tab baru
+            window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+        }
     </script>
 </body>
 </html>
