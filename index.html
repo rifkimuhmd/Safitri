@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1st Anniversary - Rifki & Safitri</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Lora"', 'serif'],
+                    },
+                    colors: {
+                        brown: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a37c6b',
+                            600: '#865f4e',
+                            700: '#694838',
+                            800: '#52372a',
+                            900: '#432d23',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fdf8f6;
+            color: #52372a;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Hero background — GANTI url() di bawah dengan foto berdua kalian */
+        .hero-bg {
+            background-image: linear-gradient(rgba(82, 55, 42, 0.45), rgba(82, 55, 42, 0.75)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .outfit-dot {
+            display:inline-block;
+            width:14px; height:14px;
+            border-radius:50%;
+            background:#6F4E37;
+            border:1px solid rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <!-- COVER PAGE -->
+    <div id="cover-page" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brown-50 transition-opacity duration-1000">
+        <div class="text-center px-6">
+            <h2 class="text-brown-600 tracking-widest uppercase text-sm mb-4 animate-fade-in-up">Undangan Spesial Untuk</h2>
+            <h1 class="font-serif text-5xl md:text-7xl text-brown-800 mb-2 animate-fade-in-up" style="animation-delay: 0.2s;">Safitri</h1>
+            <p class="text-brown-500 mb-10 animate-fade-in-up" style="animation-delay: 0.4s;">Dari Rifki</p>
+
+            <button onclick="openInvitation()" class="inline-flex items-center gap-2 px-8 py-3 bg-brown-600 text-white rounded-full hover:bg-brown-700 transition-colors shadow-lg animate-fade-in-up shadow-brown-500/30" style="animation-delay: 0.6s;">
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="h-screen overflow-y-auto hidden relative bg-brown-50/80">
+
+        <!-- Video latar (opsional, non-aktif secara default supaya ringan).
+             Kalau mau pakai, siapkan file video sendiri, taruh di folder yang sama
+             sebagai "bg-video.mp4", lalu hapus komentar di bawah ini. -->
+        <!--
+        <video autoplay muted loop playsinline id="bg-video" class="fixed top-0 left-0 min-w-full min-h-full object-cover z-0 opacity-30 pointer-events-none">
+            <source src="bg-video.mp4" type="video/mp4">
+        </video>
+        -->
+
+        <header class="relative min-h-screen flex items-center justify-center hero-bg z-10">
+            <div class="text-center text-white px-4">
+                <p class="text-sm md:text-base tracking-[0.2em] mb-4 uppercase">Happy 1st Anniversary</p>
+                <h1 class="font-serif text-6xl md:text-8xl font-bold mb-4 drop-shadow-lg">Rifki & Safitri</h1>
+                <p class="text-xl md:text-2xl font-serif italic mb-8">6 Agustus 2025 - 6 Agustus 2026</p>
+                <div class="animate-bounce mt-12">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-white opacity-70"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <section class="py-20 px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-brown-600 mb-6"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-8">Pesan Untukmu, Sayang</h2>
+
+                <div class="glass-card p-8 md:p-12 rounded-3xl shadow-xl shadow-brown-100/50 text-left relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-brown-200 rounded-full opacity-50 blur-2xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-brown-300 rounded-full opacity-30 blur-2xl"></div>
+
+                    <p class="text-lg md:text-xl leading-relaxed text-brown-700 mb-6 relative z-10">
+                        Hai Safitri Nur Faiziah cantiknya aku,<br><br>
+                        Nggak kerasa ya, udah satu tahun kita lewatin bareng-bareng semenjak 6 Agustus 2025 kemaren. Terima kasih banyak udah selalu sabar, nemenin, dan jadi warna yang indah banget di hari-hariku.
+                    </p>
+                    <p class="text-lg md:text-xl leading-relaxed text-brown-700 mb-6 relative z-10">
+                        Maaf kalau selama ini aku masih sering kurang peka atau bikin kamu kesel. Tapi satu hal yang pasti, aku sayang banget sama kamu. Harapan aku di tahun-tahun berikutnya, kita bisa terus bareng, makin dewasa, dan selalu punya alasan buat ketawa berdua.
+                    </p>
+                    <p class="text-lg md:text-xl font-serif italic text-brown-800 text-right relative z-10 mt-8">
+                        I love you,<br>Muhammad Rifki
+                    </p>
+                </div>
+                <p class="text-xs text-brown-400 mt-4">*Contoh draf pesan — silakan diedit sesuai cerita kalian.</p>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 relative z-10">
+            <div class="max-w-4xl mx-auto glass-card p-8 rounded-3xl shadow-lg shadow-brown-100/50">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-4">Let's Celebrate!</h2>
+                    <p class="text-brown-600">Aku mau ngajak kamu ngerayain hari spesial kita.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                    <!-- Hari & Tanggal -->
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Hari & Tanggal</h3>
+                        <p class="text-brown-600 font-medium">Sabtu, 8 Agustus 2026</p>
+                        <p class="text-brown-500 text-sm mt-1">Siapin waktu kamu dari sore ya sayang.</p>
+                    </div>
+
+                    <!-- Lokasi -->
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Tempat Kencan</h3>
+                        <p class="text-brown-600 font-medium">Humaira</p>
+                        <p class="text-brown-500 text-sm mt-1">Lokasi lengkap nyusul via chat ya.</p>
+                    </div>
+
+                    <!-- Dress Code -->
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
+                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Dress Code</h3>
+                        <p class="text-brown-600 font-medium flex items-center justify-center gap-2"><span class="outfit-dot"></span>Coklat</p>
+                        <p class="text-brown-500 text-sm mt-1">Biar seragam & foto-fotonya senada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-4">Our Memory Lane</h2>
+                    <p class="text-brown-600">Banyak banget kenangan manis kita setahun ini.</p>
+                </div>
+
+                <!--
+                  Ganti src="..." tiap foto dengan foto asli kalian (link online, atau
+                  taruh file foto1.jpg dst di folder yang sama lalu ganti src-nya).
+                  Layout ini masonry: lebar kolom sama, tinggi ngikutin rasio asli
+                  tiap foto (potrait jadi lebih tinggi, landscape lebih pendek).
+                  max-h-[440px] jadi batas atas biar foto yang kepanjangan tetap
+                  ke-crop rapi, nggak bikin galeri jomplang.
+                -->
+                <div class="columns-2 md:columns-3 lg:columns-4 gap-4">
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/600x800/d2bab0/52372a?text=Foto+1" alt="Memory 1" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Kencan pertama kita yang super canggung hehe</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/700x500/e0cec7/52372a?text=Foto+2" alt="Memory 2" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Muka kamu pas lagi ngambek 😅</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/600x900/eaddd7/52372a?text=Foto+3" alt="Memory 3" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Selalu nyenengin bisa jalan sama kamu.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/600x750/d2bab0/52372a?text=Foto+4" alt="Memory 4" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Matching outfit waktu itu.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/800x550/e0cec7/52372a?text=Foto+5" alt="Memory 5" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Banyak cerita di foto ini.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/600x800/d2bab0/52372a?text=Foto+6" alt="Memory 6" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Ketawa lepas bareng.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/600x950/eaddd7/52372a?text=Foto+7" alt="Memory 7" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Liburan singkat kita.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                        <img src="https://placehold.co/700x480/e0cec7/52372a?text=Foto+8" alt="Memory 8" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                            <p class="text-white text-sm">Momen manis tak terlupakan.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal break-inside-avoid mb-4 relative overflow-hidden rounded-xl shadow-sm bg-brown-300 flex items-center justify-center" style="min-height:220px;">
+                        <div class="text-center p-6">
+                            <h3 class="font-serif text-xl text-brown-900 mb-2">And many more...</h3>
+                            <p class="text-brown-800 text-sm">Mari kita buat lebih banyak kenangan lagi kedepannya!</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-10 text-center bg-brown-900 text-brown-200 relative z-10">
+            <p class="font-serif italic text-lg mb-2">I can't wait to see you.</p>
+            <p class="text-sm">Made with Love for Safitri ❤️ 2026</p>
+        </footer>
+
+        <!-- Audio Player & Toggle Button
+             Taruh file musik kamu di folder yang sama dengan nama "musik.mp3" -->
+        <audio id="bg-music" loop src="musik.mp3"></audio>
+
+        <button id="music-btn" class="fixed bottom-6 right-6 w-12 h-12 bg-brown-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-brown-900/20 z-40 transition-transform hover:scale-110" aria-label="Putar atau jeda musik">
+            <svg id="music-icon-play" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="music-icon-pause" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M10 8v8"/><path d="M14 8v8"/><circle cx="12" cy="12" r="10"/></svg>
+            <svg id="music-icon-idle" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+
+    </div>
+
+    <script>
+        const coverPage = document.getElementById('cover-page');
+        const mainContent = document.getElementById('main-content');
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const iconPlay = document.getElementById('music-icon-play');   // triangle "play"
+        const iconPause = document.getElementById('music-icon-pause'); // bars "pause"
+        const iconIdle = document.getElementById('music-icon-idle');   // default note icon
+        let isPlaying = false;
+
+        function openInvitation() {
+            coverPage.style.opacity = '0';
+
+            setTimeout(() => {
+                coverPage.style.display = 'none';
+                document.body.classList.remove('overflow-hidden');
+                mainContent.classList.remove('hidden');
+
+                playMusic();
+                reveal();
+            }, 1000);
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                updateMusicIcon();
+            }).catch(() => {
+                // Browser memblokir autoplay — tunggu klik tombol musik.
+                isPlaying = false;
+                updateMusicIcon();
+            });
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+            } else {
+                bgMusic.play().catch(() => {});
+                isPlaying = true;
+            }
+            updateMusicIcon();
+        }
+
+        function updateMusicIcon() {
+            // Sedang main -> tampilkan ikon "pause" (klik buat jeda)
+            // Diam -> tampilkan ikon "play" (klik buat putar)
+            iconIdle.classList.add('hidden');
+            if (isPlaying) {
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+            } else {
+                iconPause.classList.add('hidden');
+                iconPlay.classList.remove('hidden');
+            }
+        }
+
+        musicBtn.addEventListener('click', toggleMusic);
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        mainContent.addEventListener("scroll", reveal);
+        window.addEventListener("scroll", reveal);
+    </script>
+</body>
+</html>
