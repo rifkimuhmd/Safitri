@@ -75,13 +75,6 @@
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
 
-        /* Hero background — GANTI url() di bawah dengan foto berdua kalian */
-        .hero-bg {
-            background-image: linear-gradient(rgba(82, 55, 42, 0.45), rgba(82, 55, 42, 0.75)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-        }
-
         .outfit-dot {
             display:inline-block;
             width:14px; height:14px;
@@ -109,13 +102,12 @@
     <!-- MAIN CONTENT -->
     <div id="main-content" class="h-screen overflow-y-auto hidden relative bg-brown-50/80">
 
-        <!-- Video latar, dari images/Video.mp4 -->
-        <video autoplay muted loop playsinline id="bg-video" class="fixed top-0 left-0 min-w-full min-h-full object-cover z-0 opacity-30 pointer-events-none">
-            <source src="images/Video.mp4" type="video/mp4">
-        </video>
-
-        <header class="relative min-h-screen flex items-center justify-center hero-bg z-10">
-            <div class="text-center text-white px-4">
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden z-10">
+            <video autoplay muted loop playsinline preload="auto" id="bg-video" class="absolute inset-0 w-full h-full object-cover">
+                <source src="images/Video.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0" style="background:linear-gradient(rgba(82,55,42,0.45), rgba(82,55,42,0.75));"></div>
+            <div class="relative text-center text-white px-4">
                 <p class="text-sm md:text-base tracking-[0.2em] mb-4 uppercase">Happy 1st Anniversary</p>
                 <h1 class="font-serif text-6xl md:text-8xl font-bold mb-4 drop-shadow-lg">Rifki & Safitri</h1>
                 <p class="text-xl md:text-2xl font-serif italic mb-8">6 Agustus 2025 - 6 Agustus 2026</p>
@@ -199,7 +191,7 @@
 
                 <!-- Video pertama kita, ditampilin spesial di atas galeri foto -->
                 <div class="reveal mb-10 rounded-2xl overflow-hidden shadow-lg">
-                    <video controls preload="none" class="w-full max-h-[520px] bg-brown-900" poster="">
+                    <video controls preload="metadata" class="w-full max-h-[520px] bg-brown-900" poster="">
                         <source src="images/F1.MP4" type="video/mp4">
                     </video>
                     <p class="text-center text-brown-500 text-sm mt-3 italic">Video pertama kita, baru abis jadian 🎬</p>
@@ -286,6 +278,21 @@
             </div>`;
 
         gallery.innerHTML = galleryHTML;
+
+        // Video hero: pause otomatis kalau lagi nggak kelihatan (hemat baterai/performa)
+        const heroVideo = document.getElementById('bg-video');
+        if (heroVideo && 'IntersectionObserver' in window) {
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        heroVideo.play().catch(() => {});
+                    } else {
+                        heroVideo.pause();
+                    }
+                });
+            }, { threshold: 0.1 });
+            heroObserver.observe(heroVideo);
+        }
     </script>
 </body>
 </html>
