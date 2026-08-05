@@ -82,6 +82,27 @@
             background:#6F4E37;
             border:1px solid rgba(0,0,0,0.15);
         }
+
+        .hero-anim { opacity: 0; }
+
+        .confetti-piece {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 200;
+            animation: confettiBurst 1.1s ease-out forwards;
+        }
+        @keyframes confettiBurst {
+            0% { transform: translate(0,0) rotate(0deg) scale(1); opacity:1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.6); opacity:0; }
+        }
+
+        .divider-ornament {
+            display:flex; align-items:center; justify-content:center; gap:12px;
+        }
+        .divider-ornament .line { height:1px; width:48px; background:#e0cec7; }
     </style>
 </head>
 <body class="overflow-hidden">
@@ -102,22 +123,53 @@
     <!-- MAIN CONTENT -->
     <div id="main-content" class="h-screen overflow-y-auto hidden relative bg-brown-50/80">
 
-        <header class="relative min-h-screen flex items-center justify-center overflow-hidden z-10">
-            <video autoplay muted loop playsinline preload="auto" id="bg-video" class="absolute inset-0 w-full h-full object-cover">
-                <source src="images/Video.mp4" type="video/mp4">
-            </video>
-            <div class="absolute inset-0" style="background:linear-gradient(rgba(82,55,42,0.45), rgba(82,55,42,0.75));"></div>
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden z-10 bg-gradient-to-br from-brown-700 via-brown-600 to-brown-900">
+            <!-- blob dekoratif melayang -->
+            <div class="absolute -top-16 -left-16 w-72 h-72 bg-brown-400/30 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute top-1/3 -right-14 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl animate-float" style="animation-delay:1.5s;"></div>
+            <div class="absolute bottom-10 left-1/4 w-64 h-64 bg-brown-300/20 rounded-full blur-3xl animate-float" style="animation-delay:3s;"></div>
+
+            <!-- pola titik halus -->
+            <div class="absolute inset-0 opacity-[0.08]" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 26px 26px;"></div>
+
+            <!-- sparkle melayang -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <span class="absolute text-2xl opacity-40 animate-float" style="top:15%; left:10%; animation-delay:0.5s;">✨</span>
+                <span class="absolute text-3xl opacity-30 animate-float" style="top:22%; right:12%; animation-delay:2s;">🤎</span>
+                <span class="absolute text-xl opacity-40 animate-float" style="bottom:24%; left:16%; animation-delay:1s;">✨</span>
+                <span class="absolute text-2xl opacity-30 animate-float" style="bottom:18%; right:18%; animation-delay:2.5s;">💛</span>
+            </div>
+
             <div class="relative text-center text-white px-4">
-                <p class="text-sm md:text-base tracking-[0.2em] mb-4 uppercase">Happy 1st Anniversary</p>
-                <h1 class="font-serif text-6xl md:text-8xl font-bold mb-4 drop-shadow-lg">Rifki & Safitri</h1>
-                <p class="text-xl md:text-2xl font-serif italic mb-8">6 Agustus 2025 - 6 Agustus 2026</p>
-                <div class="animate-bounce mt-12">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-white opacity-70"><path d="m6 9 6 6 6-6"/></svg>
+                <span class="hero-anim inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/25 rounded-full px-5 py-2 text-xs tracking-[0.2em] uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brown-300 animate-pulse"></span>
+                    1 Tahun Bersama
+                </span>
+                <p class="hero-anim text-sm md:text-base tracking-[0.2em] mb-4 uppercase">Happy 1st Anniversary</p>
+                <h1 class="hero-anim font-serif text-6xl md:text-8xl font-bold mb-4 drop-shadow-lg">Rifki & Safitri</h1>
+                <p class="hero-anim text-xl md:text-2xl font-serif italic mb-8">6 Agustus 2025 - 6 Agustus 2026</p>
+                <div class="hero-anim mt-12">
+                    <div class="animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-white opacity-70"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
                 </div>
+            </div>
+
+            <!-- pembatas ombak ke section berikutnya -->
+            <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+                <svg viewBox="0 0 1440 100" class="w-full h-16 md:h-24" preserveAspectRatio="none">
+                    <path fill="#fdf8f6" d="M0,40 C240,100 480,0 720,30 C960,60 1200,10 1440,50 L1440,100 L0,100 Z"></path>
+                </svg>
             </div>
         </header>
 
-        <section class="py-20 px-6 relative z-10">
+        <div class="divider-ornament pt-16 reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
             <div class="max-w-3xl mx-auto text-center reveal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-brown-600 mb-6"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
                 <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-8">Pesan Untukmu, Sayang</h2>
@@ -141,7 +193,13 @@
             </div>
         </section>
 
-        <section class="py-20 px-6 relative z-10">
+        <div class="divider-ornament reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
             <div class="max-w-4xl mx-auto glass-card p-8 rounded-3xl shadow-lg shadow-brown-100/50">
                 <div class="text-center mb-12 reveal">
                     <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-4">Let's Celebrate!</h2>
@@ -150,7 +208,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
                     <!-- Hari & Tanggal -->
-                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md hover:-translate-y-1 transition-all">
                         <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
                         </div>
@@ -160,8 +218,8 @@
                     </div>
 
                     <!-- Lokasi -->
-                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
-                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4 text-rose-500">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                         </div>
                         <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Tempat Kencan</h3>
@@ -170,8 +228,8 @@
                     </div>
 
                     <!-- Dress Code -->
-                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
-                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-700">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
                         </div>
                         <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Dress Code</h3>
@@ -182,19 +240,26 @@
             </div>
         </section>
 
-        <section class="py-20 px-6 relative z-10">
+        <div class="divider-ornament reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-12 reveal">
                     <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-4">Our Memory Lane</h2>
                     <p class="text-brown-600">Banyak banget kenangan manis kita setahun ini.</p>
                 </div>
 
-                <!-- Video pertama kita, ditampilin spesial di atas galeri foto -->
-                <div class="reveal mb-10 rounded-2xl overflow-hidden shadow-lg">
-                    <video controls preload="metadata" class="w-full max-h-[520px] bg-brown-900" poster="">
-                        <source src="images/F1.MP4" type="video/mp4">
-                    </video>
-                    <p class="text-center text-brown-500 text-sm mt-3 italic">Video pertama kita, baru abis jadian 🎬</p>
+                <!-- Kartu pembuka cerita -->
+                <div class="reveal mb-10 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-brown-600 to-brown-800 text-center py-10 px-6 relative">
+                    <div class="absolute -top-8 -right-8 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                    <p class="relative text-4xl mb-3">🤎</p>
+                    <p class="relative text-white font-serif text-2xl italic mb-2">365 hari yang kita lewati bareng</p>
+                    <p class="relative text-brown-200 text-sm">Ini beberapa momen yang paling kita inget</p>
                 </div>
 
                 <div id="gallery" class="columns-2 md:columns-3 lg:columns-4 gap-4"></div>
@@ -202,7 +267,13 @@
             </div>
         </section>
 
-        <footer class="py-10 text-center bg-brown-900 text-brown-200 relative z-10">
+        <footer class="pt-4 pb-10 text-center bg-brown-900 text-brown-200 relative z-10 overflow-hidden">
+            <div class="w-full overflow-hidden leading-none rotate-180 mb-4">
+                <svg viewBox="0 0 1440 60" class="w-full h-10" preserveAspectRatio="none">
+                    <path fill="#fdf8f6" d="M0,20 C240,60 480,0 720,20 C960,40 1200,0 1440,30 L1440,0 L0,0 Z"></path>
+                </svg>
+            </div>
+            <p class="text-2xl mb-3">🤎 ✨ 💛</p>
             <p class="font-serif italic text-lg mb-2">I can't wait to see you.</p>
             <p class="text-sm">Made with Love for Safitri ❤️ 2026</p>
         </footer>
@@ -214,6 +285,7 @@
         const mainContent = document.getElementById('main-content');
 
         function openInvitation() {
+            burstConfetti();
             coverPage.style.opacity = '0';
 
             setTimeout(() => {
@@ -221,8 +293,33 @@
                 document.body.classList.remove('overflow-hidden');
                 mainContent.classList.remove('hidden');
 
+                playHeroAnimation();
                 reveal();
             }, 1000);
+        }
+
+        function playHeroAnimation() {
+            const items = document.querySelectorAll('.hero-anim');
+            items.forEach((el, i) => {
+                el.style.animationDelay = (i * 0.18) + 's';
+                el.classList.add('animate-fade-in-up');
+            });
+        }
+
+        function burstConfetti() {
+            const emojis = ['🤎', '✨', '💛', '🍫', '💫'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('span');
+                el.className = 'confetti-piece';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 120 + Math.random() * 180;
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', (Math.sin(angle) * dist - 100) + 'px');
+                el.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
+            }
         }
 
         function reveal() {
@@ -278,21 +375,6 @@
             </div>`;
 
         gallery.innerHTML = galleryHTML;
-
-        // Video hero: pause otomatis kalau lagi nggak kelihatan (hemat baterai/performa)
-        const heroVideo = document.getElementById('bg-video');
-        if (heroVideo && 'IntersectionObserver' in window) {
-            const heroObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        heroVideo.play().catch(() => {});
-                    } else {
-                        heroVideo.pause();
-                    }
-                });
-            }, { threshold: 0.1 });
-            heroObserver.observe(heroVideo);
-        }
     </script>
 </body>
 </html>
