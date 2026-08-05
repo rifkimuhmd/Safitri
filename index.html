@@ -33,7 +33,7 @@
                         }
                     },
                     animation: {
-                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 1s ease-out both',
                         'float': 'float 6s ease-in-out infinite',
                         'spin-slow': 'spin 8s linear infinite',
                     },
@@ -75,13 +75,6 @@
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
 
-        /* Hero background — GANTI url() di bawah dengan foto berdua kalian */
-        .hero-bg {
-            background-image: linear-gradient(rgba(82, 55, 42, 0.45), rgba(82, 55, 42, 0.75)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1000&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-        }
-
         .outfit-dot {
             display:inline-block;
             width:14px; height:14px;
@@ -89,6 +82,27 @@
             background:#6F4E37;
             border:1px solid rgba(0,0,0,0.15);
         }
+
+        .hero-anim { opacity: 0; }
+
+        .confetti-piece {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 200;
+            animation: confettiBurst 1.1s ease-out forwards;
+        }
+        @keyframes confettiBurst {
+            0% { transform: translate(0,0) rotate(0deg) scale(1); opacity:1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.6); opacity:0; }
+        }
+
+        .divider-ornament {
+            display:flex; align-items:center; justify-content:center; gap:12px;
+        }
+        .divider-ornament .line { height:1px; width:48px; background:#e0cec7; }
     </style>
 </head>
 <body class="overflow-hidden">
@@ -109,27 +123,53 @@
     <!-- MAIN CONTENT -->
     <div id="main-content" class="h-screen overflow-y-auto hidden relative bg-brown-50/80">
 
-        <!-- Video latar (opsional, non-aktif secara default supaya ringan).
-             Kalau mau pakai, siapkan file video sendiri, taruh di folder yang sama
-             sebagai "bg-video.mp4", lalu hapus komentar di bawah ini. -->
-        <!--
-        <video autoplay muted loop playsinline id="bg-video" class="fixed top-0 left-0 min-w-full min-h-full object-cover z-0 opacity-30 pointer-events-none">
-            <source src="bg-video.mp4" type="video/mp4">
-        </video>
-        -->
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden z-10 bg-gradient-to-br from-brown-700 via-brown-600 to-brown-900">
+            <!-- blob dekoratif melayang -->
+            <div class="absolute -top-16 -left-16 w-72 h-72 bg-brown-400/30 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute top-1/3 -right-14 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl animate-float" style="animation-delay:1.5s;"></div>
+            <div class="absolute bottom-10 left-1/4 w-64 h-64 bg-brown-300/20 rounded-full blur-3xl animate-float" style="animation-delay:3s;"></div>
 
-        <header class="relative min-h-screen flex items-center justify-center hero-bg z-10">
-            <div class="text-center text-white px-4">
-                <p class="text-sm md:text-base tracking-[0.2em] mb-4 uppercase">Happy 1st Anniversary</p>
-                <h1 class="font-serif text-6xl md:text-8xl font-bold mb-4 drop-shadow-lg">Rifki & Safitri</h1>
-                <p class="text-xl md:text-2xl font-serif italic mb-8">6 Agustus 2025 - 6 Agustus 2026</p>
-                <div class="animate-bounce mt-12">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-white opacity-70"><path d="m6 9 6 6 6-6"/></svg>
+            <!-- pola titik halus -->
+            <div class="absolute inset-0 opacity-[0.08]" style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 26px 26px;"></div>
+
+            <!-- sparkle melayang -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <span class="absolute text-2xl opacity-40 animate-float" style="top:15%; left:10%; animation-delay:0.5s;">✨</span>
+                <span class="absolute text-3xl opacity-30 animate-float" style="top:22%; right:12%; animation-delay:2s;">🤎</span>
+                <span class="absolute text-xl opacity-40 animate-float" style="bottom:24%; left:16%; animation-delay:1s;">✨</span>
+                <span class="absolute text-2xl opacity-30 animate-float" style="bottom:18%; right:18%; animation-delay:2.5s;">💛</span>
+            </div>
+
+            <div class="relative text-center text-white px-4">
+                <span class="hero-anim inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/25 rounded-full px-5 py-2 text-xs tracking-[0.2em] uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brown-300 animate-pulse"></span>
+                    1 Tahun Bersama
+                </span>
+                <p class="hero-anim text-sm md:text-base tracking-[0.2em] mb-4 uppercase">Happy 1st Anniversary</p>
+                <h1 class="hero-anim font-serif text-6xl md:text-8xl font-bold mb-4 drop-shadow-lg">Rifki & Safitri</h1>
+                <p class="hero-anim text-xl md:text-2xl font-serif italic mb-8">6 Agustus 2025 - 6 Agustus 2026</p>
+                <div class="hero-anim mt-12">
+                    <div class="animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-white opacity-70"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
                 </div>
+            </div>
+
+            <!-- pembatas ombak ke section berikutnya -->
+            <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+                <svg viewBox="0 0 1440 100" class="w-full h-16 md:h-24" preserveAspectRatio="none">
+                    <path fill="#fdf8f6" d="M0,40 C240,100 480,0 720,30 C960,60 1200,10 1440,50 L1440,100 L0,100 Z"></path>
+                </svg>
             </div>
         </header>
 
-        <section class="py-20 px-6 relative z-10">
+        <div class="divider-ornament pt-16 reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
             <div class="max-w-3xl mx-auto text-center reveal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-brown-600 mb-6"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
                 <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-8">Pesan Untukmu, Sayang</h2>
@@ -153,7 +193,13 @@
             </div>
         </section>
 
-        <section class="py-20 px-6 relative z-10">
+        <div class="divider-ornament reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
             <div class="max-w-4xl mx-auto glass-card p-8 rounded-3xl shadow-lg shadow-brown-100/50">
                 <div class="text-center mb-12 reveal">
                     <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-4">Let's Celebrate!</h2>
@@ -162,7 +208,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
                     <!-- Hari & Tanggal -->
-                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md hover:-translate-y-1 transition-all">
                         <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
                         </div>
@@ -172,8 +218,8 @@
                     </div>
 
                     <!-- Lokasi -->
-                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
-                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4 text-rose-500">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                         </div>
                         <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Tempat Kencan</h3>
@@ -182,8 +228,8 @@
                     </div>
 
                     <!-- Dress Code -->
-                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md transition-shadow">
-                        <div class="w-16 h-16 bg-brown-100 rounded-full flex items-center justify-center mx-auto mb-4 text-brown-600">
+                    <div class="bg-white/70 p-8 rounded-2xl text-center shadow-sm border border-brown-100 hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-700">
                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
                         </div>
                         <h3 class="font-serif text-xl font-semibold text-brown-800 mb-2">Dress Code</h3>
@@ -194,118 +240,52 @@
             </div>
         </section>
 
-        <section class="py-20 px-6 relative z-10">
+        <div class="divider-ornament reveal">
+            <span class="line"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#B07C4F"><path d="M12 21s-6.7-4.35-9.3-8.1C.86 10.1 1.6 6.6 4.6 5.1c2.4-1.2 5-.3 7.4 2.4 2.4-2.7 5-3.6 7.4-2.4 3 1.5 3.74 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+            <span class="line"></span>
+        </div>
+
+        <section class="py-16 px-6 relative z-10">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-12 reveal">
                     <h2 class="font-serif text-3xl md:text-4xl text-brown-800 mb-4">Our Memory Lane</h2>
                     <p class="text-brown-600">Banyak banget kenangan manis kita setahun ini.</p>
                 </div>
 
-                <!--
-                  Ganti src="..." tiap foto dengan foto asli kalian (link online, atau
-                  taruh file foto1.jpg dst di folder yang sama lalu ganti src-nya).
-                  Layout ini masonry: lebar kolom sama, tinggi ngikutin rasio asli
-                  tiap foto (potrait jadi lebih tinggi, landscape lebih pendek).
-                  max-h-[440px] jadi batas atas biar foto yang kepanjangan tetap
-                  ke-crop rapi, nggak bikin galeri jomplang.
-                -->
-                <div class="columns-2 md:columns-3 lg:columns-4 gap-4">
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/600x800/d2bab0/52372a?text=Foto+1" alt="Memory 1" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Kencan pertama kita yang super canggung hehe</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/700x500/e0cec7/52372a?text=Foto+2" alt="Memory 2" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Muka kamu pas lagi ngambek 😅</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/600x900/eaddd7/52372a?text=Foto+3" alt="Memory 3" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Selalu nyenengin bisa jalan sama kamu.</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/600x750/d2bab0/52372a?text=Foto+4" alt="Memory 4" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Matching outfit waktu itu.</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/800x550/e0cec7/52372a?text=Foto+5" alt="Memory 5" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Banyak cerita di foto ini.</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/600x800/d2bab0/52372a?text=Foto+6" alt="Memory 6" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Ketawa lepas bareng.</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/600x950/eaddd7/52372a?text=Foto+7" alt="Memory 7" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Liburan singkat kita.</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
-                        <img src="https://placehold.co/700x480/e0cec7/52372a?text=Foto+8" alt="Memory 8" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
-                            <p class="text-white text-sm">Momen manis tak terlupakan.</p>
-                        </div>
-                    </div>
-
-                    <div class="reveal break-inside-avoid mb-4 relative overflow-hidden rounded-xl shadow-sm bg-brown-300 flex items-center justify-center" style="min-height:220px;">
-                        <div class="text-center p-6">
-                            <h3 class="font-serif text-xl text-brown-900 mb-2">And many more...</h3>
-                            <p class="text-brown-800 text-sm">Mari kita buat lebih banyak kenangan lagi kedepannya!</p>
-                        </div>
-                    </div>
-
+                <!-- Kartu pembuka cerita -->
+                <div class="reveal mb-10 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-brown-600 to-brown-800 text-center py-10 px-6 relative">
+                    <div class="absolute -top-8 -right-8 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-8 -left-8 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                    <p class="relative text-4xl mb-3">🤎</p>
+                    <p class="relative text-white font-serif text-2xl italic mb-2">365 hari yang kita lewati bareng</p>
+                    <p class="relative text-brown-200 text-sm">Ini beberapa momen yang paling kita inget</p>
                 </div>
+
+                <div id="gallery" class="columns-2 md:columns-3 lg:columns-4 gap-4"></div>
+                <p class="text-center text-xs text-brown-400 mt-6">*Isi keterangan tiap foto di object "captions" pada bagian script di bawah — nomornya sesuai nama file foto (misal foto "1 (5).jpg" = nomor 5).</p>
             </div>
         </section>
 
-        <footer class="py-10 text-center bg-brown-900 text-brown-200 relative z-10">
+        <footer class="pt-4 pb-10 text-center bg-brown-900 text-brown-200 relative z-10 overflow-hidden">
+            <div class="w-full overflow-hidden leading-none rotate-180 mb-4">
+                <svg viewBox="0 0 1440 60" class="w-full h-10" preserveAspectRatio="none">
+                    <path fill="#fdf8f6" d="M0,20 C240,60 480,0 720,20 C960,40 1200,0 1440,30 L1440,0 L0,0 Z"></path>
+                </svg>
+            </div>
+            <p class="text-2xl mb-3">🤎 ✨ 💛</p>
             <p class="font-serif italic text-lg mb-2">I can't wait to see you.</p>
             <p class="text-sm">Made with Love for Safitri ❤️ 2026</p>
         </footer>
-
-        <!-- Audio Player & Toggle Button
-             Taruh file musik kamu di folder yang sama dengan nama "musik.mp3" -->
-        <audio id="bg-music" loop src="musik.mp3"></audio>
-
-        <button id="music-btn" class="fixed bottom-6 right-6 w-12 h-12 bg-brown-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-brown-900/20 z-40 transition-transform hover:scale-110" aria-label="Putar atau jeda musik">
-            <svg id="music-icon-play" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="music-icon-pause" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M10 8v8"/><path d="M14 8v8"/><circle cx="12" cy="12" r="10"/></svg>
-            <svg id="music-icon-idle" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </button>
 
     </div>
 
     <script>
         const coverPage = document.getElementById('cover-page');
         const mainContent = document.getElementById('main-content');
-        const bgMusic = document.getElementById('bg-music');
-        const musicBtn = document.getElementById('music-btn');
-        const iconPlay = document.getElementById('music-icon-play');   // triangle "play"
-        const iconPause = document.getElementById('music-icon-pause'); // bars "pause"
-        const iconIdle = document.getElementById('music-icon-idle');   // default note icon
-        let isPlaying = false;
 
         function openInvitation() {
+            burstConfetti();
             coverPage.style.opacity = '0';
 
             setTimeout(() => {
@@ -313,47 +293,34 @@
                 document.body.classList.remove('overflow-hidden');
                 mainContent.classList.remove('hidden');
 
-                playMusic();
+                playHeroAnimation();
                 reveal();
             }, 1000);
         }
 
-        function playMusic() {
-            bgMusic.play().then(() => {
-                isPlaying = true;
-                updateMusicIcon();
-            }).catch(() => {
-                // Browser memblokir autoplay — tunggu klik tombol musik.
-                isPlaying = false;
-                updateMusicIcon();
+        function playHeroAnimation() {
+            const items = document.querySelectorAll('.hero-anim');
+            items.forEach((el, i) => {
+                el.style.animationDelay = (i * 0.18) + 's';
+                el.classList.add('animate-fade-in-up');
             });
         }
 
-        function toggleMusic() {
-            if (isPlaying) {
-                bgMusic.pause();
-                isPlaying = false;
-            } else {
-                bgMusic.play().catch(() => {});
-                isPlaying = true;
-            }
-            updateMusicIcon();
-        }
-
-        function updateMusicIcon() {
-            // Sedang main -> tampilkan ikon "pause" (klik buat jeda)
-            // Diam -> tampilkan ikon "play" (klik buat putar)
-            iconIdle.classList.add('hidden');
-            if (isPlaying) {
-                iconPlay.classList.add('hidden');
-                iconPause.classList.remove('hidden');
-            } else {
-                iconPause.classList.add('hidden');
-                iconPlay.classList.remove('hidden');
+        function burstConfetti() {
+            const emojis = ['🤎', '✨', '💛', '🍫', '💫'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('span');
+                el.className = 'confetti-piece';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 120 + Math.random() * 180;
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', (Math.sin(angle) * dist - 100) + 'px');
+                el.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1200);
             }
         }
-
-        musicBtn.addEventListener('click', toggleMusic);
 
         function reveal() {
             var reveals = document.querySelectorAll(".reveal");
@@ -370,6 +337,44 @@
 
         mainContent.addEventListener("scroll", reveal);
         window.addEventListener("scroll", reveal);
+
+        // ============================================
+        // GALERI FOTO — isi keterangan di sini
+        // Key = nomor foto (sesuai nama file "1 (nomor).jpg")
+        // Kosongin aja kalau nggak mau ada keterangan.
+        // Contoh: 3: "Kencan pertama kita yang super canggung hehe",
+        // ============================================
+        const captions = {
+            // 1: "",
+            // 2: "",
+        };
+
+        const gallery = document.getElementById('gallery');
+        const totalPhotos = 36;
+        let galleryHTML = '';
+
+        for (let i = 1; i <= totalPhotos; i++) {
+            const src = `images/1 (${i}).jpg`;
+            const caption = captions[i] || '';
+            galleryHTML += `
+                <div class="reveal break-inside-avoid mb-4 relative group overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+                    <img src="${src}" alt="Momen ${i}" loading="lazy" class="w-full h-auto max-h-[440px] object-cover rounded-xl transform group-hover:scale-105 transition-transform duration-500">
+                    ${caption ? `
+                    <div class="absolute inset-0 bg-gradient-to-t from-brown-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 rounded-xl">
+                        <p class="text-white text-sm">${caption}</p>
+                    </div>` : ''}
+                </div>`;
+        }
+
+        galleryHTML += `
+            <div class="reveal break-inside-avoid mb-4 relative overflow-hidden rounded-xl shadow-sm bg-brown-300 flex items-center justify-center" style="min-height:220px;">
+                <div class="text-center p-6">
+                    <h3 class="font-serif text-xl text-brown-900 mb-2">And many more...</h3>
+                    <p class="text-brown-800 text-sm">Mari kita buat lebih banyak kenangan lagi kedepannya!</p>
+                </div>
+            </div>`;
+
+        gallery.innerHTML = galleryHTML;
     </script>
 </body>
 </html>
